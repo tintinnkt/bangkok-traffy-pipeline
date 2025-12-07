@@ -2,15 +2,21 @@ from catboost import CatBoostRegressor
 import pickle
 def train_model(X_train, y_train, X_val, y_val, cat_features):
     print("Training model...")
+
+    # Check if y is multi-dimensional
+    loss_func = 'RMSE'
+    if len(y_train.shape) > 1 and y_train.shape[1] > 1:
+        print(f"Detected multi-output target (columns: {y_train.shape[1]}). Using MultiRMSE.")
+        loss_func = 'MultiRMSE'
+
     model = CatBoostRegressor(
         iterations=1000,
         learning_rate=0.1,
         depth=6,
-        loss_function='RMSE',
+        loss_function=loss_func,  # Changed from hardcoded 'RMSE'
         verbose=100,
         cat_features=cat_features
     )
-
 
     model.fit(
         X_train, y_train,

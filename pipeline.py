@@ -4,6 +4,8 @@ from src.ml import train_model, save_artifacts
 from src.visualization import visualize_results
 
 import pandas as pd
+from catboost import CatBoostRegressor
+
 
 def main():
     # ==========================================
@@ -55,10 +57,11 @@ def main():
     )
 
     # ==========================================
-    # PHASE 4: Visualization
+    # PHASE 4: Model are now ready to use
     # ==========================================
-    print("\n--- Starting Phase 4: Visualization ---")
-    visualize_results(model, X_test, y_test, target_cols)
+    model = CatBoostRegressor()
+    model.load_model('data/models/bangkok_traffy_model.cbm')
+
 
     print("\nAll pipeline steps completed successfully.")
 
