@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+*.h5
+*.pt
+*.pth
+
+# Data files - root only
+/bangkok_traffy.csv
+/bangkok_traffy_processed.csv
+*.parquet
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Next.js
+my-app/.next/
+my-app/out/
+my-app/node_modules/
+my-app/.env*.local
+
+# API
+api/__pycache__/
+
+# CatBoost
+catboost_info/
+
+# Environment variables
+.env
+.env.local
