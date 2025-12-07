@@ -23,13 +23,13 @@ def train_model(X_train, y_train, X_val, y_val, cat_features):
 def save_artifacts(model, feature_names, target_cols, subdistricts):
     """บันทึกโมเดลและ Metadata"""
     print("Saving model artifacts...")
-    model.save_model('bangkok_traffy_model.cbm')
+    model.save_model('data/models/bangkok_traffy_model.cbm')
 
     metadata = {
         'feature_names': feature_names,
         'target_cols': target_cols,
         'subdistricts': subdistricts
     }
-    with open('model_metadata.pkl', 'wb') as f:
+    with open('data/models/model_metadata.pkl', 'wb') as f:
         pickle.dump(metadata, f)
     print("Saved successfully.")

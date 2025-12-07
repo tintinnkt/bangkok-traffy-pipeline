@@ -62,3 +62,6 @@ catboost_info/
 # Environment variables
 .env
 .env.local
+
+bangkok_traffy.csv
+*.csv

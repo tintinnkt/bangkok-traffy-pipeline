@@ -148,10 +148,13 @@ def feature_engineering(df):
     daily_data['dow_sin'] = np.sin(2 * np.pi * daily_data['day_of_week'] / 7)
     daily_data['dow_cos'] = np.cos(2 * np.pi * daily_data['day_of_week'] / 7)
 
+    daily_data.to_csv('data/processed/prep1.csv')
     return daily_data
 
 def split_data(daily_data):
     """แบ่งข้อมูล Train/Val/Test ตามช่วงเวลา"""
+    daily_data['date_obj'] = pd.to_datetime(daily_data['date_obj'], errors='coerce')
+
     train_start_date = daily_data['date_obj'].min()
     train_end_date = pd.Timestamp('2024-06-30')
     val_start_date = pd.Timestamp('2024-07-01')
@@ -159,11 +162,30 @@ def split_data(daily_data):
     test_start_date = pd.Timestamp('2024-10-01')
     test_end_date = pd.Timestamp('2025-01-31')
 
-    train_df = daily_data[(daily_data['date_obj'] >= train_start_date) & (daily_data['date_obj'] <= train_end_date)].copy()
-    val_df = daily_data[(daily_data['date_obj'] >= val_start_date) & (daily_data['date_obj'] <= val_end_date)].copy()
-    test_df = daily_data[(daily_data['date_obj'] >= test_start_date) & (daily_data['date_obj'] <= test_end_date)].copy()
+    train_df = daily_data[
+        (daily_data['date_obj'] >= train_start_date) &
+        (daily_data['date_obj'] <= train_end_date)
+    ].copy()
 
-    target_cols = [c for c in daily_data.columns if c not in ['date_obj', 'subdistrict', 'year', 'month', 'day', 'day_of_week', 'day_of_year', 'month_sin', 'month_cos', 'dow_sin', 'dow_cos']]
-    feature_cols = ['subdistrict', 'year', 'month', 'day', 'day_of_week', 'day_of_year', 'month_sin', 'month_cos', 'dow_sin', 'dow_cos']
+    val_df = daily_data[
+        (daily_data['date_obj'] >= val_start_date) &
+        (daily_data['date_obj'] <= val_end_date)
+    ].copy()
+
+    test_df = daily_data[
+        (daily_data['date_obj'] >= test_start_date) &
+        (daily_data['date_obj'] <= test_end_date)
+    ].copy()
+
+    target_cols = [c for c in daily_data.columns if c not in [
+        'date_obj', 'subdistrict', 'year', 'month', 'day',
+        'day_of_week', 'day_of_year', 'month_sin', 'month_cos',
+        'dow_sin', 'dow_cos'
+    ]]
+
+    feature_cols = [
+        'subdistrict', 'year', 'month', 'day', 'day_of_week',
+        'day_of_year', 'month_sin', 'month_cos', 'dow_sin', 'dow_cos'
+    ]
 
     return train_df, val_df, test_df, feature_cols, target_cols

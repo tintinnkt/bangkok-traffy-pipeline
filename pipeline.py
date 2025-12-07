@@ -1,16 +1,16 @@
+from src.dataIngestion import load_data
+from src.dataPrep import clean_and_process_data, feature_engineering, split_data
+from src.ml import train_model, save_artifacts
+from src.visualization import visualize_results
 
-from data_ingestion import load_data
-from data_prep import clean_and_process_data, feature_engineering,split_data
-from ml import train_model,save_artifacts
-from visualization import visualize_results
+import pandas as pd
 
 def main():
     # ==========================================
     # PHASE 1: Data Ingestion
     # ==========================================
     print("--- Starting Phase 1: Data Ingestion ---")
-    # สมมติว่าไฟล์ CSV ได้มาจาก API แล้ว หรือเปลี่ยนเป็นฟังก์ชัน call_api() ที่นี่
-    df = load_data('./Bangkok Traffy.csv')
+    df = load_data('./data/raw/bangkok_traffy.csv')
 
     # ==========================================
     # PHASE 2: Data Preparation
@@ -19,11 +19,14 @@ def main():
     # Cleaning & Processing
     df_clean = clean_and_process_data(df)
 
-    # Feature Engineering   
+    # Feature Engineering
     daily_data = feature_engineering(df_clean)
 
+
+
     # Splitting Data
-    train_df, val_df, test_df, feature_cols, target_cols = split_data(daily_data)
+    clean_data = pd.read_csv('data/processed/prep1.csv')
+    train_df, val_df, test_df, feature_cols, target_cols = split_data(clean_data)
 
     # Prepare X, y matrices
     X_train = train_df[feature_cols]
